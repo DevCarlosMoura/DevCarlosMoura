@@ -29,11 +29,14 @@
 
 ## 🚀 Projetos em destaque
 
-| Projeto | Descrição |
-|---|---|
-| [Agregador de Afiliados API](https://github.com/DevCarlosMoura/agregador-de-afiliados-api) | API REST em Java para agregação de afiliados |
-| [Portfólio](https://github.com/DevCarlosMoura/DevCarlosMoura.github.io) | Meu espaço para apresentar projetos e evolução |
-| [TaskFlow](https://github.com/DevCarlosMoura/TaskFlow---Uma-Ferramenta-de-Gestao-de-Projetos) | Ferramenta de gestão de projetos |
+| Projeto | Etapa atual |
+| --- | --- |
+| [Passagem de Turno](https://github.com/DevCarlosMoura/shift-handover) | Em andamento · fluxo de operação e demonstração |
+| [Orion Triage System](https://github.com/DevCarlosMoura/Orion-ms-triage-profile) | Em andamento · API de perfis e integração entre serviços |
+| [Gestão de Professores](https://github.com/DevCarlosMoura/Back-endProjectDevOps-Teach-Management-System) | Em andamento · validação do fluxo de cadastro |
+| [Biblioteca Pessoal](https://github.com/DevCarlosMoura/java-spring-library-api) | Em andamento · organização das rotas e testes em Java |
+
+[Ver o portfólio](https://devcarlosmoura.github.io/)
 
 ## 📊 Estatísticas do GitHub
 
