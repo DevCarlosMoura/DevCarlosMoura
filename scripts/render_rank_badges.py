@@ -1,0 +1,147 @@
+"""Render looping GIFs for all eight rank levels. Requires numpy and Pillow."""
+
+import argparse
+from math import cos, pi, sin, tau
+from pathlib import Path
+from random import Random
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+
+SIZE = 320
+FRAMES = 40
+PALETTES = {
+    "F": ("#3d546e", "#91adca", "#e1edff"),
+    "E": ("#166c43", "#40e994", "#e1ffd1"),
+    "D": ("#116181", "#35d8ff", "#d8fdff"),
+    "C": ("#233794", "#5487ff", "#e2edff"),
+    "B": ("#55278e", "#aa6cff", "#f6e3ff"),
+    "A": ("#9b244d", "#ff567e", "#ffe5e2"),
+    "S": ("#b8490d", "#ff9c32", "#fff3c3"),
+    "SS": ("#a56b19", "#ffcf65", "#fffbea"),
+}
+
+Y, X = (np.indices((SIZE, SIZE), dtype=np.float32) - (SIZE - 1) / 2) / (SIZE / 2)
+RADIUS = np.hypot(X, Y)
+ANGLE = np.arctan2(Y, X)
+
+
+def rgb(hex_color):
+    return np.array(tuple(int(hex_color[i:i + 2], 16) for i in (1, 3, 5)))
+
+
+def gaussian(value, width):
+    return np.exp(-np.square(value / width))
+
+
+def paint(pixels, color, opacity):
+    opacity = np.clip(opacity, 0, 1)[..., None]
+    pixels[:, :, :3] = pixels[:, :, :3] * (1 - opacity) + color * opacity
+    pixels[:, :, 3:] = pixels[:, :, 3:] * (1 - opacity) + opacity
+
+
+def title_layer(rank, color, font_path):
+    image = Image.new("RGBA", (SIZE, SIZE))
+    draw = ImageDraw.Draw(image)
+    letter_font = ImageFont.truetype(str(font_path), 104 if len(rank) == 1 else 91)
+    label_font = ImageFont.truetype(str(font_path), 13)
+    center = SIZE / 2
+    draw.text((center, center + 3), rank, font=letter_font, anchor="mm",
+              fill=(246, 252, 255, 255), stroke_width=1, stroke_fill=tuple(color) + (255,))
+    label = "D E V   R A N K"
+    draw.text((center, center + 57), label, font=label_font, anchor="mm",
+              fill=tuple(color) + (255,))
+    badge = (center - 32, center - 63, center + 32, center - 57)
+    draw.line((badge[0], center - 60, center - 12, center - 60), fill=tuple(color) + (110,))
+    draw.line((center + 12, center - 60, badge[2], center - 60), fill=tuple(color) + (110,))
+    draw.polygon(((center, badge[1]), (center + 4, center - 60), (center, badge[3]),
+                  (center - 4, center - 60)), fill=tuple(color) + (210,))
+    return image
+
+
+def sparks():
+    random = Random(139)
+    return [(random.uniform(-pi, pi), random.random(), random.uniform(0.22, 0.40),
+             random.uniform(0.7, 2.1), random.uniform(-0.20, 0.20)) for _ in range(42)]
+
+
+def draw_sparks(pixels, phase, light, particles):
+    draw = ImageDraw.Draw(pixels)
+    for angle, offset, length, width, drift in particles:
+        age = (phase / tau + offset) % 1
+        if not 0.04 < age < 0.90:
+            continue
+        radius = 0.58 + length * age
+        direction = angle + drift * age
+        x = (1 + cos(direction) * radius) * SIZE / 2
+        y = (1 + sin(direction) * radius) * SIZE / 2
+        strength = sin(pi * age) ** 1.4
+        tint = tuple(int(value * (0.55 + 0.45 * strength)) for value in light) + (255,)
+        size = width * strength
+        draw.ellipse((x - size, y - size, x + size, y + size), fill=tint)
+
+
+def frame_at(phase, palette, title, particles):
+    shade, flame, light = palette
+    swirl = ANGLE + 2.8 * (RADIUS - 0.56)
+    rim = 0.585 + 0.012 * np.sin(11 * swirl - 2 * phase) + 0.008 * np.cos(23 * swirl + phase)
+    tongues = np.power(0.5 + 0.5 * np.sin(13 * swirl - 2 * phase + np.sin(5 * ANGLE + phase)), 2)
+    flicker = 0.5 + 0.5 * np.sin(27 * swirl + 3 * phase + 1.3 * np.cos(7 * swirl - phase))
+    crest = rim + 0.04 + tongues * (0.13 + 0.08 * flicker)
+    heat = np.clip((crest - RADIUS) / 0.095, 0, 1)
+    texture = 0.43 + 0.35 * np.sin(9 * swirl - 2 * phase) ** 2 + 0.22 * flicker
+
+    pixels = np.zeros((SIZE, SIZE, 4), dtype=np.float32)
+    paint(pixels, shade, 0.55 * gaussian(RADIUS - rim, 0.14) * texture)
+    paint(pixels, shade, heat * texture * np.clip((RADIUS - 0.51) / 0.13, 0, 1))
+    paint(pixels, flame, heat * texture * np.clip((RADIUS - 0.54) / 0.045, 0, 1))
+    paint(pixels, light, 0.9 * gaussian(RADIUS - rim, 0.026) * texture)
+    paint(pixels, light, 0.48 * heat * tongues * flicker * gaussian(RADIUS - (rim + 0.069), 0.084))
+    paint(pixels, flame, 0.32 * flicker * gaussian(RADIUS - crest - 0.025, 0.014))
+
+    disk = np.clip((0.557 - RADIUS) * 170, 0, 1)
+    paint(pixels, np.array((7, 12, 22)), disk)
+    paint(pixels, shade, disk * (0.12 + 0.24 * gaussian(RADIUS - 0.48, 0.13)))
+    paint(pixels, flame, 0.47 * gaussian(RADIUS - 0.551, 0.008))
+    inner_ticks = np.clip((np.cos(72 * ANGLE) - 0.68) * 3, 0, 1)
+    paint(pixels, light, 0.44 * inner_ticks * gaussian(RADIUS - 0.512, 0.013))
+    reflection = np.power(0.5 + 0.5 * np.cos(ANGLE + 2.25 + phase), 6)
+    paint(pixels, light, 0.56 * reflection * gaussian(RADIUS - 0.552, 0.009))
+
+    pixels[:, :, 3] = np.where(pixels[:, :, 3] > 0.12, 255, 0)
+    image = Image.fromarray(pixels.astype(np.uint8))
+    draw_sparks(image, phase, light, particles)
+    image.alpha_composite(title)
+    return image
+
+
+def gif_frames(rank, colors, font):
+    palette = tuple(map(rgb, colors))
+    title = title_layer(rank, palette[2], font)
+    particles = sparks()
+    frames = []
+    for index in range(FRAMES):
+        image = frame_at(tau * index / FRAMES, palette, title, particles)
+        indexed = image.convert("RGB").quantize(colors=95, dither=Image.Dither.NONE)
+        transparent = image.getchannel("A").point(lambda alpha: 255 if alpha == 0 else 0)
+        indexed.paste(95, mask=transparent)
+        indexed.info["transparency"] = 95
+        frames.append(indexed)
+    return frames
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--font", required=True, type=Path, help="Path to a bold TrueType font")
+    args = parser.parse_args()
+    output = Path(__file__).resolve().parents[1] / "assets/dev-rank"
+    output.mkdir(parents=True, exist_ok=True)
+    for rank, colors in PALETTES.items():
+        frames = gif_frames(rank, colors, args.font)
+        frames[0].save(output / f"{rank.lower()}.gif", save_all=True, append_images=frames[1:],
+                       duration=80, disposal=2, loop=0, transparency=95, optimize=False)
+
+
+if __name__ == "__main__":
+    main()

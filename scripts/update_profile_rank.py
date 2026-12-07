@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+from typing import NamedTuple
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -106,43 +107,62 @@ def main_languages(login, token):
     return sorted(counts.items(), key=lambda item: (-item[1], item[0].casefold()))[:5]
 
 
-def month_row(month, counts, *, ongoing=False):
+class MonthActivity(NamedTuple):
+    name: str
+    contributions: int
+    active_days: int
+    points: int
+    rank: str
+
+    def table_row(self, *, ongoing=False):
+        name = self.name + " *(em andamento)*" if ongoing else self.name
+        return (f"| {name} | {self.contributions} | {self.active_days} | "
+                f"{self.points} | **{self.rank}** |")
+
+
+def summarize_month(month, counts):
     active_days = sum(count > 0 for count in counts)
     points = POINTS_PER_ACTIVE_DAY * active_days + sum(min(count, CONTRIBUTIONS_PER_DAY) for count in counts)
     rank = next(rank for minimum, rank in RANKS if points >= minimum)
     name = f"{MONTHS[month.month - 1]} de {month.year}"
-    if ongoing:
-        name += " *(em andamento)*"
-    return f"| {name} | {sum(counts)} | {active_days} | {points} | **{rank}** |"
+    return MonthActivity(name, sum(counts), active_days, points, rank)
 
 
 def render(login, current, previous, calendar, languages):
-    current_counts = [count for day, count in calendar.items() if day >= current]
-    previous_counts = [count for day, count in calendar.items() if day < current]
+    this_month = summarize_month(current, [count for day, count in calendar.items() if day >= current])
+    last_month = summarize_month(previous, [count for day, count in calendar.items() if day < current])
     ranges = " · ".join(f"{rank} a partir de {minimum}" for minimum, rank in reversed(RANKS))
     language_rows = ["| Linguagem principal | Repositórios públicos |", "| --- | ---: |"]
     language_rows.extend(f"| {language} | {total} |" for language, total in languages)
     language_table = "\n".join(language_rows) if languages else "Sem linguagens detectadas nestes repositórios."
 
-    return f"""| Período | Contribuições | Dias ativos | Pontos | Rank |
-| --- | ---: | ---: | ---: | :---: |
-{month_row(current, current_counts, ongoing=True)}
-{month_row(previous, previous_counts)}
-
-O rank acompanha o volume e a frequência das contribuições visíveis no [calendário público](https://github.com/{login}?tab=overview). A atualização é diária pelo GitHub Actions.
+    return f"""<p align="center">
+  <img src="./assets/dev-rank/{this_month.rank.lower()}.gif" width="280" height="280" alt="Dev Rank {this_month.rank} em {this_month.name}">
+  <br>
+  <strong>{this_month.name} · {this_month.points} pontos</strong>
+  <br>
+  {this_month.contributions} contribuições · {this_month.active_days} dias ativos
+</p>
 
 <details>
-<summary>Como os pontos funcionam</summary>
+<summary>Ver estatísticas e regras do rank</summary>
+
+| Período | Contribuições | Dias ativos | Pontos | Rank |
+| --- | ---: | ---: | ---: | :---: |
+{this_month.table_row(ongoing=True)}
+{last_month.table_row()}
+
+O rank acompanha o volume e a frequência das contribuições visíveis no [calendário público](https://github.com/{login}?tab=overview). A atualização é diária pelo GitHub Actions.
 
 Cada contribuição vale 1 ponto, com até {CONTRIBUTIONS_PER_DAY} pontos de contribuição por dia. Cada dia com atividade vale mais {POINTS_PER_ACTIVE_DAY} pontos.
 
 {ranges}.
 
-</details>
-
 **Linguagens principais** nos repositórios públicos próprios e ativos.
 
-{language_table}"""
+{language_table}
+
+</details>"""
 
 
 def update_readme(path, dashboard):

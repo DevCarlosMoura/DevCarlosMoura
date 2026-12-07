@@ -40,6 +40,17 @@
 ## 📊 Atividade mensal no GitHub
 
 <!-- profile-activity:start -->
+<p align="center">
+  <img src="./assets/dev-rank/d.gif" width="280" height="280" alt="Dev Rank D em Dezembro de 2026">
+  <br>
+  <strong>Dezembro de 2026 · 30 pontos</strong>
+  <br>
+  42 contribuições · 3 dias ativos
+</p>
+
+<details>
+<summary>Ver estatísticas e regras do rank</summary>
+
 | Período | Contribuições | Dias ativos | Pontos | Rank |
 | --- | ---: | ---: | ---: | :---: |
 | Dezembro de 2026 *(em andamento)* | 42 | 3 | 30 | **D** |
@@ -47,14 +58,9 @@
 
 O rank acompanha o volume e a frequência das contribuições visíveis no [calendário público](https://github.com/DevCarlosMoura?tab=overview). A atualização é diária pelo GitHub Actions.
 
-<details>
-<summary>Como os pontos funcionam</summary>
-
 Cada contribuição vale 1 ponto, com até 10 pontos de contribuição por dia. Cada dia com atividade vale mais 3 pontos.
 
 F a partir de 0 · E a partir de 8 · D a partir de 20 · C a partir de 40 · B a partir de 60 · A a partir de 90 · S a partir de 120 · SS a partir de 160.
-
-</details>
 
 **Linguagens principais** nos repositórios públicos próprios e ativos.
 
@@ -65,6 +71,8 @@ F a partir de 0 · E a partir de 8 · D a partir de 20 · C a partir de 40 · B 
 | Python | 4 |
 | HTML | 3 |
 | JavaScript | 3 |
+
+</details>
 <!-- profile-activity:end -->
 
 ## 🐍 Contribuições
