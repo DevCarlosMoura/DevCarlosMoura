@@ -37,16 +37,35 @@
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" alt="GitHub Actions" />
 </p>
 
-## 📊 Estatísticas do GitHub
+## 📊 Atividade mensal no GitHub
 
-<p align="center">
-  <a href="https://github.com/DevCarlosMoura">
-    <img height="180" alt="Estatísticas do GitHub de Carlos Moura" src="https://github-readme-stats.vercel.app/api?username=DevCarlosMoura&show_icons=true&theme=transparent&hide_border=true&locale=pt-br" />
-  </a>
-  <a href="https://github.com/DevCarlosMoura">
-    <img height="180" alt="Linguagens mais usadas" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DevCarlosMoura&layout=compact&theme=transparent&hide_border=true&locale=pt-br" />
-  </a>
-</p>
+<!-- profile-activity:start -->
+| Período | Contribuições | Dias ativos | Pontos | Rank |
+| --- | ---: | ---: | ---: | :---: |
+| Dezembro de 2026 *(em andamento)* | 41 | 3 | 30 | **D** |
+| Novembro de 2026 | 3 | 2 | 9 | **E** |
+
+O rank acompanha o volume e a frequência das contribuições visíveis no [calendário público](https://github.com/DevCarlosMoura?tab=overview). A atualização é diária pelo GitHub Actions.
+
+<details>
+<summary>Como os pontos funcionam</summary>
+
+Cada contribuição vale 1 ponto, com até 10 pontos de contribuição por dia. Cada dia com atividade vale mais 3 pontos.
+
+F a partir de 0 · E a partir de 8 · D a partir de 20 · C a partir de 40 · B a partir de 60 · A a partir de 90 · S a partir de 120 · SS a partir de 160.
+
+</details>
+
+**Linguagens principais** nos repositórios públicos próprios e ativos.
+
+| Linguagem principal | Repositórios públicos |
+| --- | ---: |
+| C# | 10 |
+| Java | 7 |
+| HTML | 3 |
+| JavaScript | 3 |
+| Python | 3 |
+<!-- profile-activity:end -->
 
 ## 🐍 Contribuições
 
