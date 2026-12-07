@@ -42,7 +42,7 @@
 <!-- profile-activity:start -->
 | Período | Contribuições | Dias ativos | Pontos | Rank |
 | --- | ---: | ---: | ---: | :---: |
-| Dezembro de 2026 *(em andamento)* | 41 | 3 | 30 | **D** |
+| Dezembro de 2026 *(em andamento)* | 42 | 3 | 30 | **D** |
 | Novembro de 2026 | 3 | 2 | 9 | **E** |
 
 O rank acompanha o volume e a frequência das contribuições visíveis no [calendário público](https://github.com/DevCarlosMoura?tab=overview). A atualização é diária pelo GitHub Actions.
@@ -62,9 +62,9 @@ F a partir de 0 · E a partir de 8 · D a partir de 20 · C a partir de 40 · B 
 | --- | ---: |
 | C# | 10 |
 | Java | 7 |
+| Python | 4 |
 | HTML | 3 |
 | JavaScript | 3 |
-| Python | 3 |
 <!-- profile-activity:end -->
 
 ## 🐍 Contribuições
