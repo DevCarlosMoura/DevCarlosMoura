@@ -1,18 +1,28 @@
 <h1 align="center">Olá, eu sou Carlos Moura 👋</h1>
 
 <p align="center">
-  Desenvolvedor <b>Full Stack Java em formação</b>, com foco em APIs REST, serviços web e aplicações com Spring Boot.<br />
-  Também desenvolvo automações em Python para reduzir tarefas repetitivas e integrar sistemas.
+  Atuo em <strong>suporte técnico de TI</strong> e desenvolvo aplicações full stack, back-end e APIs REST.<br />
+  Crio ferramentas para organizar operações, integrar serviços e reduzir tarefas repetitivas.
 </p>
 
 ## 👨‍💻 Sobre mim
 
-- ☕ Desenvolvo aplicações back-end com **Java, Spring Boot e APIs REST**
-- 🐍 Crio **automações em Python** e integrações entre serviços
-- 🌐 Construo sites e aplicações web
-- 🗄️ Trabalho com bancos de dados relacionais, especialmente **PostgreSQL**
-- 🔧 Evoluindo em testes automatizados, Docker, CI/CD e arquitetura de software
-- 💼 Atuo em suporte de TI e estudo desenvolvimento de software continuamente
+- **Suporte técnico:** atendimento, monitoramento com Zabbix e Grafana e rotinas de backup.
+- **Desenvolvimento full stack:** aplicações web e automações para apoiar rotinas de TI.
+- **Back-end e APIs:** Java, Spring Boot, Python e PostgreSQL para integrar sistemas.
+
+## 🚀 Projetos em destaque
+
+| Projeto | O que faz | Estado |
+| --- | --- | --- |
+| [IS Shift Relay](https://devcarlosmoura.github.io/#projetos) | Registra passagens de turno, consulta chamados do Jira e gera relatórios em PDF e resumos no Google Chat. [Código público de referência](https://github.com/DevCarlosMoura/shift-handover) | Concluído |
+| [Tech Library](https://devcarlosmoura.github.io/#projetos) | Localiza equipamentos por número de série ou etiqueta, com filtros por área e status. | Protótipo |
+| [Gestão de Professores](https://github.com/DevCarlosMoura/Back-endProjectDevOps-Teach-Management-System) | Aplicação full stack em React e TypeScript, com autenticação e API documentada no Swagger. | Em andamento |
+| [Orion Triage System](https://github.com/DevCarlosMoura/Orion-ms-triage-profile) | Microsserviço Java para checklists e perfis de triagem logística. | Em andamento |
+| [Biblioteca Pessoal](https://github.com/DevCarlosMoura/java-spring-library-api) | API REST para autores e livros em Spring Boot, com interface web em desenvolvimento. | Em andamento |
+| [ClearFind](https://clearfind.pages.dev/) | Vitrine de afiliados com busca, categorias e guias de compra. | Publicado |
+
+[Ver o portfólio](https://devcarlosmoura.github.io/)
 
 ## 🛠️ Tecnologias
 
@@ -26,17 +36,6 @@
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" alt="GitHub Actions" />
 </p>
-
-## 🚀 Projetos em destaque
-
-| Projeto | Etapa atual |
-| --- | --- |
-| [Passagem de Turno](https://github.com/DevCarlosMoura/shift-handover) | Em andamento · fluxo de operação e demonstração |
-| [Orion Triage System](https://github.com/DevCarlosMoura/Orion-ms-triage-profile) | Em andamento · API de perfis e integração entre serviços |
-| [Gestão de Professores](https://github.com/DevCarlosMoura/Back-endProjectDevOps-Teach-Management-System) | Em andamento · validação do fluxo de cadastro |
-| [Biblioteca Pessoal](https://github.com/DevCarlosMoura/java-spring-library-api) | Em andamento · organização das rotas e testes em Java |
-
-[Ver o portfólio](https://devcarlosmoura.github.io/)
 
 ## 📊 Estatísticas do GitHub
 
