@@ -41,7 +41,7 @@
 
 <!-- profile-activity:start -->
 <p align="center">
-  <img src="./assets/dev-rank/d.webp" width="280" height="280" alt="Dev Rank D em Dezembro de 2026">
+  <img src="./assets/dev-rank/d-flame.webp" width="280" height="280" alt="Dev Rank D em Dezembro de 2026">
   <br>
   <strong>Dezembro de 2026 · 30 pontos</strong>
   <br>
