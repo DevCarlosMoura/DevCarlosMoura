@@ -1,4 +1,4 @@
-"""Render looping GIFs for all eight rank levels. Requires numpy and Pillow."""
+"""Render transparent, looping WebP badges for all eight ranks. Requires numpy and Pillow."""
 
 import argparse
 from math import cos, pi, sin, tau
@@ -44,14 +44,20 @@ def paint(pixels, color, opacity):
 def title_layer(rank, color, font_path):
     image = Image.new("RGBA", (SIZE, SIZE))
     draw = ImageDraw.Draw(image)
-    letter_font = ImageFont.truetype(str(font_path), 104 if len(rank) == 1 else 91)
-    label_font = ImageFont.truetype(str(font_path), 13)
+    letter_font = ImageFont.truetype(str(font_path), 146)
+    left, top, right, bottom = letter_font.getbbox(rank)
+    fit = min(132 / (right - left), 81 / (bottom - top))
+    letter_font = letter_font.font_variant(size=round(146 * fit))
+    left, top, right, bottom = letter_font.getbbox(rank)
+    label_font = ImageFont.load_default(size=13)
     center = SIZE / 2
-    draw.text((center, center + 3), rank, font=letter_font, anchor="mm",
-              fill=(246, 252, 255, 255), stroke_width=1, stroke_fill=tuple(color) + (255,))
+    title_position = (center - (left + right) / 2, center - (top + bottom) / 2 - 2)
+    outline = tuple(int(channel * 0.21) for channel in color) + (232,)
+    draw.text(title_position, rank, font=letter_font, fill=(246, 252, 255, 255),
+              stroke_width=2, stroke_fill=outline)
     label = "D E V   R A N K"
     draw.text((center, center + 57), label, font=label_font, anchor="mm",
-              fill=tuple(color) + (255,))
+              fill=tuple(color) + (255,), stroke_width=1, stroke_fill=outline)
     badge = (center - 32, center - 63, center + 32, center - 57)
     draw.line((badge[0], center - 60, center - 12, center - 60), fill=tuple(color) + (110,))
     draw.line((center + 12, center - 60, badge[2], center - 60), fill=tuple(color) + (110,))
@@ -101,46 +107,39 @@ def frame_at(phase, palette, title, particles):
     paint(pixels, flame, 0.32 * flicker * gaussian(RADIUS - crest - 0.025, 0.014))
 
     disk = np.clip((0.557 - RADIUS) * 170, 0, 1)
-    paint(pixels, np.array((7, 12, 22)), disk)
-    paint(pixels, shade, disk * (0.12 + 0.24 * gaussian(RADIUS - 0.48, 0.13)))
+    paint(pixels, np.array((7, 12, 22)), disk * 0.075)
+    paint(pixels, shade, disk * 0.23 * gaussian(RADIUS - 0.49, 0.12))
     paint(pixels, flame, 0.47 * gaussian(RADIUS - 0.551, 0.008))
     inner_ticks = np.clip((np.cos(72 * ANGLE) - 0.68) * 3, 0, 1)
     paint(pixels, light, 0.44 * inner_ticks * gaussian(RADIUS - 0.512, 0.013))
     reflection = np.power(0.5 + 0.5 * np.cos(ANGLE + 2.25 + phase), 6)
     paint(pixels, light, 0.56 * reflection * gaussian(RADIUS - 0.552, 0.009))
 
-    pixels[:, :, 3] = np.where(pixels[:, :, 3] > 0.12, 255, 0)
-    image = Image.fromarray(pixels.astype(np.uint8))
+    # Convert the premultiplied working pixels to straight RGBA for WebP.
+    alpha = pixels[:, :, 3:]
+    np.divide(pixels[:, :, :3], np.maximum(alpha, 1 / 255), out=pixels[:, :, :3])
+    alpha *= 255
+    image = Image.fromarray(np.clip(pixels, 0, 255).astype(np.uint8))
     draw_sparks(image, phase, light, particles)
     image.alpha_composite(title)
     return image
 
 
-def gif_frames(rank, colors, font):
-    palette = tuple(map(rgb, colors))
-    title = title_layer(rank, palette[2], font)
-    particles = sparks()
-    frames = []
-    for index in range(FRAMES):
-        image = frame_at(tau * index / FRAMES, palette, title, particles)
-        indexed = image.convert("RGB").quantize(colors=95, dither=Image.Dither.NONE)
-        transparent = image.getchannel("A").point(lambda alpha: 255 if alpha == 0 else 0)
-        indexed.paste(95, mask=transparent)
-        indexed.info["transparency"] = 95
-        frames.append(indexed)
-    return frames
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--font", required=True, type=Path, help="Path to a bold TrueType font")
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Font: https://fonts.google.com/specimen/East+Sea+Dokdo"
+    )
+    parser.add_argument("--font", required=True, type=Path, help="Path to East Sea Dokdo (TrueType)")
     args = parser.parse_args()
     output = Path(__file__).resolve().parents[1] / "assets/dev-rank"
     output.mkdir(parents=True, exist_ok=True)
+    particles = sparks()
     for rank, colors in PALETTES.items():
-        frames = gif_frames(rank, colors, args.font)
-        frames[0].save(output / f"{rank.lower()}.gif", save_all=True, append_images=frames[1:],
-                       duration=80, disposal=2, loop=0, transparency=95, optimize=False)
+        palette = tuple(map(rgb, colors))
+        title = title_layer(rank, palette[2], args.font)
+        frames = [frame_at(tau * index / FRAMES, palette, title, particles) for index in range(FRAMES)]
+        frames[0].save(output / f"{rank.lower()}.webp", save_all=True, append_images=frames[1:],
+                       duration=80, loop=0, quality=83, method=4)
 
 
 if __name__ == "__main__":

@@ -137,7 +137,7 @@ def render(login, current, previous, calendar, languages):
     language_table = "\n".join(language_rows) if languages else "Sem linguagens detectadas nestes repositórios."
 
     return f"""<p align="center">
-  <img src="./assets/dev-rank/{this_month.rank.lower()}.gif" width="280" height="280" alt="Dev Rank {this_month.rank} em {this_month.name}">
+  <img src="./assets/dev-rank/{this_month.rank.lower()}.webp" width="280" height="280" alt="Dev Rank {this_month.rank} em {this_month.name}">
   <br>
   <strong>{this_month.name} · {this_month.points} pontos</strong>
   <br>
