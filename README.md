@@ -43,9 +43,9 @@
 <p align="center">
   <img src="./assets/dev-rank/c-ember.webp" width="280" height="280" alt="Dev Rank C em Dezembro de 2026">
   <br>
-  <strong>Dezembro de 2026 · 45 pontos</strong>
+  <strong>Dezembro de 2026 · 50 pontos</strong>
   <br>
-  55 contribuições · 5 dias ativos
+  57 contribuições · 6 dias ativos
 </p>
 
 <details>
@@ -53,7 +53,7 @@
 
 | Período | Contribuições | Dias ativos | Pontos | Rank |
 | --- | ---: | ---: | ---: | :---: |
-| Dezembro de 2026 *(em andamento)* | 55 | 5 | 45 | **C** |
+| Dezembro de 2026 *(em andamento)* | 57 | 6 | 50 | **C** |
 | Novembro de 2026 | 3 | 2 | 9 | **E** |
 
 O rank acompanha o volume e a frequência das contribuições visíveis no [calendário público](https://github.com/DevCarlosMoura?tab=overview). A atualização é diária pelo GitHub Actions.
